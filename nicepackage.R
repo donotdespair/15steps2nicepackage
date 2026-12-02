@@ -165,10 +165,14 @@ devtools::check()
 
 # STEP 16: play around with AI agents 
 #######################################################
-# + update DESCRIPTION file with the package details
+# + whenever applicable perform the tasks in line with directioctions from https://r-pkgs.org/
+# + update DESCRIPTION file with the package details and your contact details
+# + update the file paste0("R/", package_name, "-package.R") with these details
 # + develop tests for your functions using package tinytest
 # + check the coverage of the tests using package covr
 # + export your C++ functions so the developers of other packages can use them in their C++ code, which is an Rcpp facility
+# + create a github repository and push your package there
+# + create a README file with package details and a website for your package using package pkgdown
 # + create a vignette for your package using quarto
-# + create a website for your package using package pkgdown
 # + start including more C++ functions in your package
+# + ask for  a list of R functions that facilitated these developments
