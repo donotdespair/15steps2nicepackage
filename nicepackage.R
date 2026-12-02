@@ -8,7 +8,7 @@
 # https://cran.r-project.org/web/packages/Rcpp/vignettes/Rcpp-FAQ.pdf
 # In short, 
 # for Windows: install RTools: https://cran.r-project.org/bin/windows/Rtools/ 
-# for macOS: install Xcode Command Line Tools: https://www.freecodecamp.org/news/install-xcode-command-line-tools/
+# for macOS: install Xcode Command Line Tools: https://www.freecodecamp.org/news/install-xcode-command-line-tools/, you also need to install gfortran
 # and for Linux: install the standard development packages.
 # Install RcppArmadillo package:
 install.packages("RcppArmadillo")
@@ -17,15 +17,17 @@ install.packages("RcppArmadillo")
 #######################################################
 # Put file nicepackage.R in the same folder
 # set working directory to the source file location (the same folder)
+package_name <- "nicepackage"
 
 # STEP 2: create the package
 #######################################################
-RcppArmadillo::RcppArmadillo.package.skeleton("nicepackage")
+RcppArmadillo::RcppArmadillo.package.skeleton(package_name)
 
 # STEP 3: Rproj
 #######################################################
-# create an R project for the folder "nicepackage"
-# open the project, open this file, and just continue
+# In RStudio: create an R project for the folder "nicepackage" open the project, open this file, and just continue
+# In other editors change the working directory to the folder "nicepackage" and continue
+setwd(package_name)
 
 
 # STEP 4: cleaning
@@ -33,7 +35,7 @@ RcppArmadillo::RcppArmadillo.package.skeleton("nicepackage")
 # remove files
 file.remove("Read-and-delete-me")
 file.remove("src/rcpparma_hello_world.cpp")
-file.remove("man/nicepackage-package.Rd")
+file.remove(paste0("man/", package_name, "-package.Rd"))
 file.remove("man/rcpparma_hello_world.Rd")
 
 # STEP 5: edit file DESCRIPTION
@@ -62,15 +64,15 @@ usethis::use_gpl3_license()
 usethis::use_package_doc()
 devtools::document() 
 
-sink("R/nicepackage-package.R")
-cat("#' @name nicepackage-package
-#' @aliases nicepackage-package nicepackage
+sink(paste0("R/", package_name, "-package.R"))
+cat(paste0("#' @name ", package_name, "-package
+#' @aliases ", package_name, "-package ", package_name, "
 #' @docType package
 #' @importFrom Rcpp sourceCpp
-#' @useDynLib nicepackage, .registration = TRUE
+#' @useDynLib ", package_name, ", .registration = TRUE
 #' @keywords internal
 '_PACKAGE'
-")
+"))
 sink()
 
 # STEP 10: include the first C++ files
@@ -120,7 +122,7 @@ Rcpp::compileAttributes()
 #######################################################
 file.create("R/nicerig2.R")
 sink("R/nicerig2.R")
-cat("
+cat(paste0("
 #' @title Samples random numbers from the inverted gamma 2 distribution
 #' @param n a positive integer number of draws
 #' @param s a positive scalar scale parameter
@@ -130,10 +132,10 @@ cat("
 nicerig2 <- function(n, s, nu) {
     stopifnot(n > 0 & s > 0 & nu > 0)
     stopifnot(n %% 1 == 0)
-    qq = .Call(`_nicepackage_nicerig2`, n, s, nu)
+    qq = .Call(`_", package_name, "_nicerig2`, n, s, nu)
     return(qq)
 }\n
-")
+"))
 sink()
 
 # STEP 14: the holly trinity of package checks
@@ -147,7 +149,7 @@ devtools::check()
 devtools::load_all()
 hist(nicerig2(10000, 1, 10), breaks = 100)
 ?nicerig2
-?nicepackage
+help(package_name, character.only = TRUE)
 
 #######################################################
 # YAY! We got it!
