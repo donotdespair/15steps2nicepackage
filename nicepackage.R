@@ -160,3 +160,13 @@ hist(nicerig2(10000, 1, 10), breaks = 100)
 Rcpp::compileAttributes()
 devtools::document()
 devtools::check()
+
+# STEP 16: play around with AI agents 
+#######################################################
+# + update DESCRIPTION file with the package details
+# + develop tests for your functions using package tinytest
+# + check the coverage of the tests using package covr
+# + export your C++ functions so the developers of other packages can use them in their C++ code, which is an Rcpp facility
+# + create a vignette for your package using quarto
+# + create a website for your package using package pkgdown
+# + start including more C++ functions in your package
